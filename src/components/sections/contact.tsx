@@ -67,17 +67,17 @@ const Contact = () => {
           </p>
           <div className="mt-8 flex gap-4">
             <Button asChild variant="outline" size="icon">
-              <Link href="#" aria-label="GitHub">
+              <Link href="https://github.com/SATYAM-150506" target="_blank" aria-label="GitHub">
                 <Github />
               </Link>
             </Button>
             <Button asChild variant="outline" size="icon">
-              <Link href="#" aria-label="LinkedIn">
+              <Link href="https://www.linkedin.com/in/satyam-pruthi-ba683930a/" target="_blank" aria-label="LinkedIn">
                 <Linkedin />
               </Link>
             </Button>
             <Button asChild variant="outline" size="icon">
-              <Link href="#" aria-label="LeetCode">
+              <Link href="https://leetcode.com/u/SATYAM150506/" target="_blank" aria-label="LeetCode">
                 <LeetCodeIcon className="h-5 w-5" />
               </Link>
             </Button>
