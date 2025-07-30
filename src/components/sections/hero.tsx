@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import AIGreeting from "@/components/ui/ai-greeting";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
-import Image from "next/image";
 import { useFadeIn } from "@/hooks/use-fade-in";
+import { Globe } from "@/components/ui/globe";
 
 const Hero = () => {
   const [ref, isVisible] = useFadeIn();
@@ -33,15 +33,8 @@ const Hero = () => {
             </Button>
           </div>
         </div>
-        <div className={`order-1 lg:order-2 relative w-full h-full flex items-center justify-center ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
-           <Image 
-            src="https://placehold.co/400x400.png"
-            alt="Satyam's Avatar"
-            width={400} 
-            height={400} 
-            className="rounded-full shadow-2xl"
-            data-ai-hint="professional developer avatar"
-            />
+        <div className={`order-1 lg:order-2 relative w-full h-[400px] flex items-center justify-center ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
+           <Globe />
         </div>
       </div>
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2">

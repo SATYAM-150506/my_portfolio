@@ -15,16 +15,6 @@ export default function BlogPage() {
                     <div key={post.slug} className="p-px rounded-lg hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300">
                         <Card className="h-full flex flex-col bg-card/50 backdrop-blur-sm border-transparent hover:border-primary/30 transition-all duration-300">
                             <CardHeader>
-                                <Link href={`/blog/${post.slug}`}>
-                                    <Image
-                                        src={post.image}
-                                        alt={post.title}
-                                        width={600}
-                                        height={400}
-                                        className="rounded-t-lg object-cover"
-                                        data-ai-hint={post['data-ai-hint']}
-                                    />
-                                </Link>
                                 <CardTitle className="pt-4">{post.title}</CardTitle>
                                 <CardDescription>{post.description}</CardDescription>
                             </CardHeader>
