@@ -11,25 +11,25 @@ const projects = [
     title: "AidWings - Animal Adoption & Rescue",
     description: "A full-stack platform enabling users to adopt, donate, or rescue animals. Features include animal listing, filtering, search, and vaccination reminders.",
     tags: ["HTML", "CSS", "JavaScript", "MongoDB"],
-    link: "#",
+    link: "https://github.com/SATYAM-150506/LemonJeera_Coders",
   },
   {
     title: "Shoe Plaza – E-commerce Website",
     description: "A responsive footwear e-commerce site with an interactive UI, product listings, cart functionality, and smooth navigation for a user-friendly experience.",
     tags: ["React", "CSS"],
-    link: "#",
+    link: "https://github.com/SATYAM-150506/reactproject",
   },
   {
     title: "Expense Tracker",
     description: "A full-stack expense tracking app with CRUD functionality. Built with Express.js and MongoDB for scalable data management and persistent budget tracking.",
     tags: ["HTML", "CSS", "JavaScript", "Express.js", "MongoDB"],
-    link: "#",
+    link: "https://github.com/SATYAM-150506/Expense_Tracker",
   },
   {
     title: "Taskify – To-Do List Web App",
     description: "A lightweight, responsive To-Do List application for managing daily tasks. Uses local storage for offline persistence and features task filtering.",
     tags: ["HTML", "CSS", "JavaScript"],
-    link: "#",
+    link: "https://github.com/SATYAM-150506/Taskify",
   },
 ];
 
@@ -59,7 +59,7 @@ const Projects = () => {
                 </CardContent>
                 <CardFooter>
                   <Button asChild className="w-full">
-                    <Link href={project.link}>View Project</Link>
+                    <Link href={project.link} target="_blank">View Project</Link>
                   </Button>
                 </CardFooter>
               </Card>
