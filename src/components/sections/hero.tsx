@@ -11,7 +11,7 @@ const Hero = () => {
   const [ref, isVisible] = useFadeIn();
 
   return (
-    <section id="home" className="container min-h-screen flex flex-col justify-center">
+    <section id="home" className="container min-h-screen flex flex-col justify-center pt-16 sm:pt-0">
       <div ref={ref} className="grid lg:grid-cols-2 gap-12 items-center">
         <div className={`order-2 lg:order-1 ${isVisible ? 'fade-in-left is-visible' : 'fade-in-left'}`}>
           <AIGreeting />
@@ -35,12 +35,12 @@ const Hero = () => {
         </div>
         <div className={`order-1 lg:order-2 relative w-full h-full flex items-center justify-center ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
            <Image 
-            src="https://placehold.co/400x400.png" 
-            alt="Satyam's Avatar"
+            src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-demos.appspot.com/o/projects%2FPj3G1s2P1sZ4d3Y5E6r7%2F2f63e6398f6d5f7f2d22f741639c099c150b4f8e.png?alt=media&token=8d89352c-4e6c-48b8-9de1-2c9744158957"
+            alt="Satyam's 3D Avatar"
             width={400} 
             height={400} 
-            className="rounded-full shadow-2xl border-4 border-primary/20"
-            data-ai-hint="professional man"
+            className="shadow-2xl"
+            data-ai-hint="3d avatar professional"
             />
         </div>
       </div>
