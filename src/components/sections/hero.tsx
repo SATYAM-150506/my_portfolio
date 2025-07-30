@@ -3,6 +3,7 @@ import AIGreeting from "@/components/ui/ai-greeting";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
+import ThreeScene from "@/components/ui/three-scene";
 
 const Hero = () => {
   return (
@@ -28,15 +29,8 @@ const Hero = () => {
             </Button>
           </div>
         </div>
-        <div className="lg:order-2">
-            <Image
-                src="https://placehold.co/400x400.png"
-                alt="Avatar of Satyam"
-                width={400}
-                height={400}
-                className="rounded-lg w-full"
-                data-ai-hint="male portrait"
-              />
+        <div className="lg:order-2 relative w-full h-full flex items-center justify-center">
+           <ThreeScene />
         </div>
       </div>
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
