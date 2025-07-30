@@ -23,7 +23,7 @@ const About = () => {
             </Card>
           </div>
         </div>
-        <div className="lg:col-span-2 space-y-12">
+        <div className="lg:col-span-2 space-y-8">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold font-headline">
               About Me

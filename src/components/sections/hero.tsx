@@ -1,16 +1,13 @@
 import { Button } from "@/components/ui/button";
 import AIGreeting from "@/components/ui/ai-greeting";
-import ThreeScene from "@/components/ui/three-scene";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import Image from "next/image";
 
 const Hero = () => {
   return (
     <section id="home" className="container min-h-screen flex flex-col justify-center">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
-        <div className="lg:order-2 flex justify-center items-center">
-            <ThreeScene />
-        </div>
         <div className="lg:order-1">
           <AIGreeting />
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">
