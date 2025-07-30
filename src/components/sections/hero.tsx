@@ -35,7 +35,7 @@ const Hero = () => {
         </div>
         <div className={`order-1 lg:order-2 relative w-full h-full flex items-center justify-center ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
            <Image 
-            src="https://placehold.co/400x400.png"
+            src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-demos.appspot.com/o/projects%2FPj3G1s2P1sZ4d3Y5E6r7%2F2f63e6398f6d5f7f2d22f741639c099c150b4f8e.png?alt=media&token=8d89352c-4e6c-48b8-9de1-2c9744158957"
             alt="Satyam's Avatar"
             width={400} 
             height={400} 
