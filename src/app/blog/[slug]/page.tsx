@@ -25,6 +25,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 width={1200}
                 height={600}
                 className="rounded-lg object-cover mb-12"
+                data-ai-hint={post['data-ai-hint']}
             />
 
             <div className="prose prose-lg dark:prose-invert max-w-none mx-auto">

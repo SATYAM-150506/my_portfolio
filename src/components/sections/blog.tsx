@@ -8,7 +8,7 @@ import { useFadeIn } from "@/hooks/use-fade-in";
 import Image from "next/image";
 
 const BlogSection = () => {
-    const [ref, isVisible] = useFadeIn();
+    const [ref, isVisible] = useFadeIn({ threshold: 0.1, triggerOnce: false });
     const latestPosts = posts.slice(0, 2);
 
     return (
@@ -29,6 +29,7 @@ const BlogSection = () => {
                                             width={600}
                                             height={400}
                                             className="rounded-t-lg object-cover"
+                                            data-ai-hint={post['data-ai-hint']}
                                         />
                                     </Link>
                                     <CardTitle className="pt-4">{post.title}</CardTitle>

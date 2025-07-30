@@ -22,6 +22,7 @@ export default function BlogPage() {
                                         width={600}
                                         height={400}
                                         className="rounded-t-lg object-cover"
+                                        data-ai-hint={post['data-ai-hint']}
                                     />
                                 </Link>
                                 <CardTitle className="pt-4">{post.title}</CardTitle>
