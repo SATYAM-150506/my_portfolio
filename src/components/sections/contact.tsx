@@ -15,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { LeetCodeIcon } from "@/components/icons/leetcode-icon";
 import Link from "next/link";
 import { useFadeIn } from "@/hooks/use-fade-in";
@@ -65,6 +65,24 @@ const Contact = () => {
           <p className="mt-4 text-muted-foreground text-lg">
             Have a question, a project idea, or just want to connect? Drop me a message! I'm always open to discussing new opportunities and collaborations. You can also find me on these platforms, or ask my AI assistant.
           </p>
+          <div className="mt-8 space-y-4 text-muted-foreground">
+            <div className="flex items-center gap-4">
+              <Mail className="h-5 w-5 text-primary" />
+              <a href="mailto:satyampruthi2006@gmail.com" className="hover:text-primary">
+                satyampruthi2006@gmail.com
+              </a>
+            </div>
+            <div className="flex items-center gap-4">
+              <Phone className="h-5 w-5 text-primary" />
+              <a href="tel:+919034421050" className="hover:text-primary">
+                +91 9034421050
+              </a>
+            </div>
+            <div className="flex items-center gap-4">
+              <MapPin className="h-5 w-5 text-primary" />
+              <span>985-C/32 Shivaji Colony, Rohtak (Haryana), India</span>
+            </div>
+          </div>
           <div className="mt-8 flex gap-4">
             <Button asChild variant="outline" size="icon">
               <Link href="https://github.com/SATYAM-150506" target="_blank" aria-label="GitHub">
