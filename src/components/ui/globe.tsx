@@ -17,7 +17,11 @@ export function Globe() {
         mountRef.current.appendChild(renderer.domElement);
 
         const geometry = new THREE.SphereGeometry(2, 32, 32);
-        const material = new THREE.MeshBasicMaterial({ color: 'hsl(var(--primary))', wireframe: true });
+        
+        // Use the primary theme color for the globe
+        const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+        const material = new THREE.MeshBasicMaterial({ color: `hsl(${primaryColor})`, wireframe: true });
+
         const sphere = new THREE.Mesh(geometry, material);
         scene.add(sphere);
 
@@ -45,8 +49,12 @@ export function Globe() {
         let currentRef = mountRef.current;
         return () => {
             window.removeEventListener('resize', handleResize);
-            if (currentRef) {
-               currentRef.removeChild(renderer.domElement);
+            if (currentRef && renderer.domElement) {
+               try {
+                currentRef.removeChild(renderer.domElement);
+               } catch (e) {
+                console.error("Failed to remove Globe canvas.", e)
+               }
             }
         };
     }, []);

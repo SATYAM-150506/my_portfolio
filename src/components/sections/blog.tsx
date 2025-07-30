@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { posts } from "@/lib/blog-data";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import Image from "next/image";
 
 const BlogSection = () => {
     const [ref, isVisible] = useFadeIn({ threshold: 0.1, triggerOnce: false });
@@ -22,17 +21,7 @@ const BlogSection = () => {
                          <div key={post.slug} className={`p-px rounded-lg hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 ${isVisible ? 'fade-in-scroll is-visible' : 'fade-in-scroll'}`}>
                             <Card className="h-full flex flex-col bg-card/50 backdrop-blur-sm border-transparent hover:border-primary/30 transition-all duration-300">
                                 <CardHeader>
-                                    <Link href={`/blog/${post.slug}`}>
-                                        <Image
-                                            src={post.image}
-                                            alt={post.title}
-                                            width={600}
-                                            height={400}
-                                            className="rounded-t-lg object-cover"
-                                            data-ai-hint={post['data-ai-hint']}
-                                        />
-                                    </Link>
-                                    <CardTitle className="pt-4">{post.title}</CardTitle>
+                                    <CardTitle className="pt-4 text-primary">{post.title}</CardTitle>
                                     <CardDescription>{post.description}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="flex-grow">
