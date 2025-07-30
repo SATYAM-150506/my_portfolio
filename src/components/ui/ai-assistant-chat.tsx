@@ -21,8 +21,13 @@ interface Message {
   content: string;
 }
 
-export const AIAssistantChat = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export const AIAssistantChat = ({
+  isOpen,
+  onOpenChange,
+}: {
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+}) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -50,21 +55,16 @@ export const AIAssistantChat = () => {
   };
 
   return (
-    <>
-      <Button onClick={() => setIsOpen(true)} variant="outline">
-        <Bot className="mr-2 h-5 w-5" />
-        Ask AI Assistant
-      </Button>
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-[525px] flex flex-col h-[70vh]">
-          <DialogHeader>
-            <DialogTitle>AI Assistant</DialogTitle>
-            <DialogDescription>
-              Ask me anything about Satyam's skills, projects, or experience.
-            </DialogDescription>
-          </DialogHeader>
-          <ScrollArea className="flex-grow pr-4 -mr-4">
-            <div className="space-y-4 py-4">
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[525px] flex flex-col h-[70vh]">
+        <DialogHeader>
+          <DialogTitle>AI Assistant</DialogTitle>
+          <DialogDescription>
+            Ask me anything about Satyam's skills, projects, or experience.
+          </DialogDescription>
+        </DialogHeader>
+        <ScrollArea className="flex-grow pr-4 -mr-4">
+          <div className="space-y-4 py-4">
             {messages.map((message, index) => (
               <div
                 key={index}
@@ -89,39 +89,38 @@ export const AIAssistantChat = () => {
                   </ReactMarkdown>
                 </div>
                 {message.role === 'user' && (
-                   <div className="bg-secondary rounded-full p-2">
+                  <div className="bg-secondary rounded-full p-2">
                     <User className="h-5 w-5 text-secondary-foreground" />
                   </div>
                 )}
               </div>
             ))}
             {isLoading && (
-               <div className="flex items-start gap-3">
-                 <div className="bg-primary rounded-full p-2">
-                    <Bot className="h-5 w-5 text-primary-foreground" />
-                  </div>
-                <div className="rounded-lg p-3 bg-card border flex items-center">
-                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+              <div className="flex items-start gap-3">
+                <div className="bg-primary rounded-full p-2">
+                  <Bot className="h-5 w-5 text-primary-foreground" />
                 </div>
-               </div>
+                <div className="rounded-lg p-3 bg-card border flex items-center">
+                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                </div>
+              </div>
             )}
-            </div>
-          </ScrollArea>
-          <DialogFooter>
-            <form onSubmit={handleSendMessage} className="flex w-full gap-2">
-              <Input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="e.g., What are Satyam's strongest skills?"
-                disabled={isLoading}
-              />
-              <Button type="submit" size="icon" disabled={isLoading}>
-                <CornerDownLeft className="h-4 w-4" />
-              </Button>
-            </form>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+          </div>
+        </ScrollArea>
+        <DialogFooter>
+          <form onSubmit={handleSendMessage} className="flex w-full gap-2">
+            <Input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="e.g., What are Satyam's strongest skills?"
+              disabled={isLoading}
+            />
+            <Button type="submit" size="icon" disabled={isLoading}>
+              <CornerDownLeft className="h-4 w-4" />
+            </Button>
+          </form>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

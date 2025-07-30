@@ -6,6 +6,7 @@ import Certifications from '@/components/sections/certifications';
 import Contact from '@/components/sections/contact';
 import Footer from '@/components/sections/footer';
 import StarrySky from '@/components/ui/starry-sky';
+import { FloatingAIAssistant } from '@/components/ui/floating-ai-assistant';
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <FloatingAIAssistant />
     </div>
   );
 }

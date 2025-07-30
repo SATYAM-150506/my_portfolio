@@ -19,7 +19,6 @@ import { Github, Linkedin } from "lucide-react";
 import { LeetCodeIcon } from "@/components/icons/leetcode-icon";
 import Link from "next/link";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import { AIAssistantChat } from "@/components/ui/ai-assistant-chat";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -82,7 +81,6 @@ const Contact = () => {
                 <LeetCodeIcon className="h-5 w-5" />
               </Link>
             </Button>
-            <AIAssistantChat />
           </div>
         </div>
         <div className={isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}>
