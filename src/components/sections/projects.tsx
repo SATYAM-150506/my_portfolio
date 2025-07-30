@@ -1,0 +1,69 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+
+const projects = [
+  {
+    title: "AidWings - Animal Adoption & Rescue",
+    description: "A full-stack platform enabling users to adopt, donate, or rescue animals. Features include animal listing, filtering, search, and vaccination reminders.",
+    tags: ["HTML", "CSS", "JavaScript", "MongoDB"],
+    link: "#",
+  },
+  {
+    title: "Shoe Plaza – E-commerce Website",
+    description: "A responsive footwear e-commerce site with an interactive UI, product listings, cart functionality, and smooth navigation for a user-friendly experience.",
+    tags: ["React", "CSS"],
+    link: "#",
+  },
+  {
+    title: "Expense Tracker",
+    description: "A full-stack expense tracking app with CRUD functionality. Built with Express.js and MongoDB for scalable data management and persistent budget tracking.",
+    tags: ["HTML", "CSS", "JavaScript", "Express.js", "MongoDB"],
+    link: "#",
+  },
+  {
+    title: "Taskify – To-Do List Web App",
+    description: "A lightweight, responsive To-Do List application for managing daily tasks. Uses local storage for offline persistence and features task filtering.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "#",
+  },
+];
+
+const Projects = () => {
+  return (
+    <section id="projects" className="bg-muted/30 py-24 sm:py-32">
+      <div className="container">
+        <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">
+          My Projects
+        </h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          {projects.map((project) => (
+            <div key={project.title} className="card-rgb-border p-px">
+              <Card className="h-full flex flex-col bg-card/50 backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle>{project.title}</CardTitle>
+                  <CardDescription>{project.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="secondary">{tag}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild className="w-full">
+                    <Link href={project.link}>View Project</Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
