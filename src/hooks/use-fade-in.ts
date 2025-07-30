@@ -9,13 +9,8 @@ export const useFadeIn = (options?: IntersectionObserverInit): [React.RefObject<
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          // Disconnect after the element is visible to prevent re-triggering
-          if(ref.current) {
-            observer.unobserve(ref.current);
-          }
-        }
+        // Set visibility based on whether the element is intersecting
+        setIsVisible(entry.isIntersecting);
       },
       {
         threshold: 0.1,
