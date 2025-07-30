@@ -7,11 +7,12 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Rocket } from 'lucide-react';
 
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#certifications', label: 'Certifications' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#about', label: 'About' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#certifications', label: 'Certifications' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 const Header = () => {
@@ -20,7 +21,7 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/30 backdrop-blur-sm">
       <div className="container flex items-center justify-between h-16">
-        <Link href="#" className="flex items-center gap-2 font-bold font-headline text-lg">
+        <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg">
           <Rocket className="h-6 w-6 text-primary" />
           <span>Satyam's Showcase</span>
         </Link>
