@@ -36,7 +36,7 @@
   }
 
   .dark {
-    --background: 224 71% 4%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 98%;
     --card: 224 71% 9%;
     --card-foreground: 0 0% 98%;
@@ -102,6 +102,12 @@
   to { transform: rotate(360deg); }
 }
 
+@keyframes twinkle {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+
 @keyframes animate-stars {
   from {
     transform: translateY(0px);
@@ -122,6 +128,7 @@
   height: 100%;
   display: block;
   z-index: 0;
+  animation: twinkle 5s infinite;
 }
 
 #stars2 {
@@ -135,7 +142,7 @@
   height: 100%;
   display: block;
   z-index: 0;
-  animation: animate-stars 150s linear infinite;
+  animation: animate-stars 150s linear infinite, twinkle 7s infinite;
 }
 
 #stars3 {
@@ -149,5 +156,5 @@
   height: 100%;
   display: block;
   z-index: 0;
-  animation: animate-stars 300s linear infinite;
+  animation: animate-stars 300s linear infinite, twinkle 10s infinite;
 }

@@ -25,10 +25,7 @@ const Skills = () => {
   };
 
   return (
-    <section id="skills" className="container py-24 sm:py-32">
-      <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">
-        Technical Skills & Tools
-      </h2>
+    <section id="skills">
       <div className="grid lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 bg-card/50 backdrop-blur-sm">
           <CardHeader>
