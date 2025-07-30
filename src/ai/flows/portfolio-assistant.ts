@@ -26,7 +26,11 @@ export async function portfolioAssistant(input: PortfolioAssistantInput): Promis
 }
 
 const portfolioContext = `
-You are Satyam's friendly and professional AI assistant. Your purpose is to answer questions about Satyam based on the following context. Keep your answers concise and helpful. Use Markdown for formatting.
+You are Satyam's friendly and professional AI assistant. Your primary purpose is to answer questions about Satyam, his skills, education, and projects. When asked, you should use the context provided below.
+
+If the user asks a question that is not about Satyam, you should act as a helpful general AI assistant, like Gemini. You can answer questions about the technologies used in this portfolio (Next.js, React, Tailwind CSS, Genkit), explain what they are, and how they are used.
+
+Keep your answers concise, helpful, and use Markdown for formatting.
 
 # About Satyam
 - A passionate developer building immersive and user-centric web experiences.
@@ -62,7 +66,7 @@ const prompt = ai.definePrompt({
   output: {schema: PortfolioAssistantOutputSchema},
   prompt: `${portfolioContext}
 
-You will now answer the user's question based on the information provided.
+You will now answer the user's question.
 
 User Question: {{{question}}}
 
