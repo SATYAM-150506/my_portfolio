@@ -13,7 +13,7 @@ const Hero = () => {
   return (
     <section id="home" className="container min-h-screen flex flex-col justify-center">
       <div ref={ref} className="grid lg:grid-cols-2 gap-12 items-center">
-        <div className={`lg:order-1 ${isVisible ? 'fade-in-left is-visible' : 'fade-in-left'}`}>
+        <div className={`order-2 lg:order-1 ${isVisible ? 'fade-in-left is-visible' : 'fade-in-left'}`}>
           <AIGreeting />
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">
             Satyam
@@ -33,7 +33,7 @@ const Hero = () => {
             </Button>
           </div>
         </div>
-        <div className={`lg:order-2 relative w-full h-full flex items-center justify-center ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
+        <div className={`order-1 lg:order-2 relative w-full h-full flex items-center justify-center ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
            <Image 
             src="https://placehold.co/400x400.png" 
             alt="Satyam's Avatar"

@@ -44,8 +44,8 @@ const Projects = () => {
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-             <div key={project.title} className={`p-px ${index % 2 === 0 ? (isVisible ? 'fade-in-left is-visible' : 'fade-in-left') : (isVisible ? 'fade-in-right is-visible' : 'fade-in-right')}`}>
-              <Card className="h-full flex flex-col bg-card/50 backdrop-blur-sm">
+             <div key={project.title} className={`p-px rounded-lg hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 ${index % 2 === 0 ? (isVisible ? 'fade-in-left is-visible' : 'fade-in-left') : (isVisible ? 'fade-in-right is-visible' : 'fade-in-right')}`}>
+              <Card className="h-full flex flex-col bg-card/50 backdrop-blur-sm border-transparent hover:border-primary/30 transition-all duration-300">
                 <CardHeader>
                   <CardTitle>{project.title}</CardTitle>
                   <CardDescription>{project.description}</CardDescription>
