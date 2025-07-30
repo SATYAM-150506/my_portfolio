@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Github, Linkedin } from "lucide-react";
 import { LeetCodeIcon } from "@/components/icons/leetcode-icon";
 import Link from "next/link";
+import { useFadeIn } from "@/hooks/use-fade-in";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -33,6 +34,8 @@ const formSchema = z.object({
 
 const Contact = () => {
   const { toast } = useToast();
+  const [ref, isVisible] = useFadeIn();
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,8 +57,8 @@ const Contact = () => {
 
   return (
     <section id="contact" className="container py-24 sm:py-32">
-      <div className="grid md:grid-cols-2 gap-16">
-        <div>
+      <div ref={ref} className="grid md:grid-cols-2 gap-16">
+        <div className={isVisible ? 'fade-in-left is-visible' : 'fade-in-left'}>
           <h2 className="text-3xl md:text-4xl font-bold font-headline">
             Get In Touch
           </h2>
@@ -80,7 +83,7 @@ const Contact = () => {
             </Button>
           </div>
         </div>
-        <div>
+        <div className={isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField

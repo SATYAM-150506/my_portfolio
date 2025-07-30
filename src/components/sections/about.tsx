@@ -1,12 +1,16 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Image from "next/image";
 import Skills from "./skills";
+import { useFadeIn } from "@/hooks/use-fade-in";
 
 const About = () => {
+  const [ref, isVisible] = useFadeIn();
+
   return (
     <section id="about" className="container py-24 sm:py-32">
-      <div className="space-y-8">
+      <div ref={ref} className={`space-y-8 ${isVisible ? 'fade-in-scroll is-visible' : 'fade-in-scroll'}`}>
         <div>
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-center">
             About Me

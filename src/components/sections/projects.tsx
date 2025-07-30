@@ -1,7 +1,10 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { useFadeIn } from "@/hooks/use-fade-in";
 
 const projects = [
   {
@@ -31,15 +34,17 @@ const projects = [
 ];
 
 const Projects = () => {
+  const [ref, isVisible] = useFadeIn();
+
   return (
     <section id="projects" className="bg-muted/30 py-24 sm:py-32">
-      <div className="container">
+      <div ref={ref} className={`container ${isVisible ? 'fade-in-scroll is-visible' : 'fade-in-scroll'}`}>
         <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">
           My Projects
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project) => (
-            <div key={project.title} className="card-rgb-border p-px">
+          {projects.map((project, index) => (
+             <div key={project.title} className={`p-px ${index % 2 === 0 ? (isVisible ? 'fade-in-left is-visible' : 'fade-in-left') : (isVisible ? 'fade-in-right is-visible' : 'fade-in-right')}`}>
               <Card className="h-full flex flex-col bg-card/50 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle>{project.title}</CardTitle>
