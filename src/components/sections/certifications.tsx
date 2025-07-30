@@ -28,10 +28,12 @@ const Certifications = () => {
           {certifications.map((cert, index) => (
             <div key={index} className="flex items-center w-full">
               <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
-                <div className="bg-card p-6 rounded-lg shadow-lg border border-border/50 transform transition-transform hover:scale-105">
-                  <h3 className="text-xl font-bold text-primary">{cert.title}</h3>
-                  <p className="text-muted-foreground font-semibold mt-1">{cert.issuer}</p>
-                  <p className="text-sm text-muted-foreground mt-2">{cert.description}</p>
+                <div className="p-px card-rgb-border">
+                  <div className="bg-card p-6 rounded-lg shadow-lg border border-border/50">
+                    <h3 className="text-xl font-bold text-primary">{cert.title}</h3>
+                    <p className="text-muted-foreground font-semibold mt-1">{cert.issuer}</p>
+                    <p className="text-sm text-muted-foreground mt-2">{cert.description}</p>
+                  </div>
                 </div>
               </div>
               <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 z-10">

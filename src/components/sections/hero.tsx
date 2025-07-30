@@ -28,9 +28,19 @@ const Hero = () => {
             </Button>
           </div>
         </div>
+        <div className="lg:order-2">
+            <Image
+                src="https://placehold.co/400x400.png"
+                alt="Avatar of Satyam"
+                width={400}
+                height={400}
+                className="rounded-lg w-full"
+                data-ai-hint="male portrait"
+              />
+        </div>
       </div>
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-        <Link href="#projects" aria-label="Scroll to projects">
+        <Link href="#about" aria-label="Scroll to about section">
           <ArrowDown className="w-8 h-8 text-muted-foreground animate-bounce" />
         </Link>
       </div>
