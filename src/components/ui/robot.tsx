@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+// Robot Component
 const Robot: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +30,7 @@ const Robot: React.FC = () => {
       // Robot Model
       robot = new THREE.Group();
 
-      const primaryColor = 0x1e40af;
+      const primaryColor = 0x3b82f6; // Matching blue theme color
 
       // Head
       const headGeometry = new THREE.BoxGeometry(1, 1, 1);
