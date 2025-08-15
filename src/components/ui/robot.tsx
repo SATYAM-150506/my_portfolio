@@ -13,19 +13,21 @@ const Robot: React.FC = () => {
     let scene: THREE.Scene, camera: THREE.PerspectiveCamera, renderer: THREE.WebGLRenderer, robot: THREE.Group;
     let isDragging = false;
     let previousMousePosition = { x: 0, y: 0 };
+    const mountNode = mountRef.current;
+
 
     const init = () => {
       // Scene
       scene = new THREE.Scene();
 
       // Camera
-      camera = new THREE.PerspectiveCamera(75, mountRef.current!.clientWidth / mountRef.current!.clientHeight, 0.1, 1000);
+      camera = new THREE.PerspectiveCamera(75, mountNode.clientWidth / mountNode.clientHeight, 0.1, 1000);
       camera.position.z = 5;
 
       // Renderer
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(mountRef.current!.clientWidth, mountRef.current!.clientHeight);
-      mountRef.current!.appendChild(renderer.domElement);
+      renderer.setSize(mountNode.clientWidth, mountNode.clientHeight);
+      mountNode.appendChild(renderer.domElement);
 
       // Robot Model
       robot = new THREE.Group();
@@ -96,9 +98,9 @@ const Robot: React.FC = () => {
 
       // Handle window resize
       const handleResize = () => {
-        if (!mountRef.current) return;
-        const width = mountRef.current.clientWidth;
-        const height = mountRef.current.clientHeight;
+        if (!mountNode) return;
+        const width = mountNode.clientWidth;
+        const height = mountNode.clientHeight;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);

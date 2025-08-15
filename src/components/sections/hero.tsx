@@ -34,9 +34,7 @@ const Hero = () => {
             </div>
         </div>
         <div className={`hidden lg:flex justify-center items-center h-[500px] ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
-          <div>
-            <Robot />
-          </div>
+          <Robot />
         </div>
       </div>
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
