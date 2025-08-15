@@ -3,9 +3,10 @@
 import { Button } from "@/components/ui/button";
 import AIGreeting from "@/components/ui/ai-greeting";
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Loader2 } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 import Robot from "@/components/ui/robot";
+import { Suspense } from "react";
 
 const Hero = () => {
   const [ref, isVisible] = useFadeIn();
@@ -14,7 +15,9 @@ const Hero = () => {
     <section id="home" className="container min-h-screen flex items-center justify-center pt-24 sm:pt-16">
       <div ref={ref} className="grid lg:grid-cols-2 gap-16 items-center w-full max-w-6xl">
         <div className={`text-center lg:text-left ${isVisible ? 'fade-in-left is-visible' : 'fade-in-left'}`}>
-            <AIGreeting />
+            <Suspense fallback={<div className="flex items-center gap-2 text-sm text-accent font-mono mb-4"><Loader2 className="h-4 w-4 animate-spin" /> <p>Waking up AI...</p></div>}>
+              <AIGreeting />
+            </Suspense>
             <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">
               Satyam
             </h1>
@@ -33,8 +36,10 @@ const Hero = () => {
               </Button>
             </div>
         </div>
-        <div className={`hidden lg:flex justify-center items-center h-[500px] ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
-          <Robot />
+        <div className="hidden lg:flex justify-center items-center h-[500px]">
+           <div className={`w-full h-full ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
+              <Robot />
+            </div>
         </div>
       </div>
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2">

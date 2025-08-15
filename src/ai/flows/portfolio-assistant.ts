@@ -23,7 +23,12 @@ const PortfolioAssistantOutputSchema = z.object({
 export type PortfolioAssistantOutput = z.infer<typeof PortfolioAssistantOutputSchema>;
 
 export async function portfolioAssistant(input: PortfolioAssistantInput): Promise<PortfolioAssistantOutput> {
-  return portfolioAssistantFlow(input);
+  try {
+    return await portfolioAssistantFlow(input);
+  } catch (error) {
+    console.error("AI Assistant Error: Failed to get an answer. Check if GEMINI_API_KEY is set correctly in your environment.", error);
+    return { answer: "I'm sorry, I'm having trouble connecting to my brain right now. Please check the server configuration or try again later." };
+  }
 }
 
 const portfolioContext = `
@@ -82,6 +87,9 @@ const portfolioAssistantFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error("The AI model did not return a valid output.");
+    }
+    return output;
   }
 );

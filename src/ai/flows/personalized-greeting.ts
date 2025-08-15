@@ -25,7 +25,13 @@ const PersonalizedGreetingOutputSchema = z.object({
 export type PersonalizedGreetingOutput = z.infer<typeof PersonalizedGreetingOutputSchema>;
 
 export async function personalizedGreeting(input: PersonalizedGreetingInput): Promise<PersonalizedGreetingOutput> {
-  return personalizedGreetingFlow(input);
+  try {
+    return await personalizedGreetingFlow(input);
+  } catch (error) {
+    console.error("AI Greeting Error: Failed to generate greeting. Check if GEMINI_API_KEY is set correctly in your environment.", error);
+    // Return a default greeting on error
+    return { greeting: "Welcome, traveler of the digital cosmos!" };
+  }
 }
 
 const prompt = ai.definePrompt({
@@ -50,6 +56,9 @@ const personalizedGreetingFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+        throw new Error("The AI model did not return a valid output.");
+    }
+    return output;
   }
 );
