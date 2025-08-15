@@ -7,33 +7,30 @@ const options = {};
 let client: MongoClient;
 let clientPromise: Promise<MongoClient>;
 
-if (!uri) {
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
-  } else {
-    // In development, we can allow the app to run without a DB connection
-    // and handle the error gracefully where the connection is used.
-    console.warn('MONGODB_URI is not set. Database features will not work.');
-  }
-}
-
-// In development mode, use a global variable so that the value
-// is preserved across module reloads caused by HMR (Hot Module Replacement).
 if (process.env.NODE_ENV === 'development') {
+  // In development mode, use a global variable so that the value
+  // is preserved across module reloads caused by HMR (Hot Module Replacement).
   let globalWithMongo = global as typeof globalThis & {
     _mongoClientPromise?: Promise<MongoClient>
   }
 
-  if (!globalWithMongo._mongoClientPromise && uri) {
+  if (!uri) {
+    console.warn('MONGODB_URI is not set for development. Database features will not work.');
+    // Create a dummy promise to prevent crashes, but it will fail at runtime if used.
+    clientPromise = Promise.reject(new Error('Please define the MONGODB_URI environment variable inside .env'));
+  } else if (!globalWithMongo._mongoClientPromise) {
     client = new MongoClient(uri, options);
     globalWithMongo._mongoClientPromise = client.connect();
-  }
-  if (uri) {
-    clientPromise = globalWithMongo._mongoClientPromise!;
+    clientPromise = globalWithMongo._mongoClientPromise;
+  } else {
+    clientPromise = globalWithMongo._mongoClientPromise;
   }
 } else {
   // In production mode, it's best to not use a global variable.
-  if (uri) {
+  if (!uri) {
+     // Don't throw during build, throw at connection time.
+     clientPromise = Promise.reject(new Error('Please define the MONGODB_URI environment variable.'));
+  } else {
     client = new MongoClient(uri, options);
     clientPromise = client.connect();
   }
@@ -41,5 +38,4 @@ if (process.env.NODE_ENV === 'development') {
 
 // Export a module-scoped MongoClient promise. By doing this in a
 // separate module, the client can be shared across functions.
-// @ts-ignore
 export default clientPromise;
