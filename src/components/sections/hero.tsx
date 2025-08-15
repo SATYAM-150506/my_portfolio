@@ -5,7 +5,7 @@ import AIGreeting from "@/components/ui/ai-greeting";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import Globe from "@/components/ui/globe";
+import Robot from "@/components/ui/robot";
 
 const Hero = () => {
   const [ref, isVisible] = useFadeIn();
@@ -34,7 +34,7 @@ const Hero = () => {
             </div>
         </div>
         <div className={`hidden lg:flex justify-center items-center h-[500px] ${isVisible ? 'fade-in-right is-visible' : 'fade-in-right'}`}>
-          <Globe />
+          <Robot />
         </div>
       </div>
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
