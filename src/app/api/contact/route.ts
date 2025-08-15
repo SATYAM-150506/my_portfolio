@@ -59,7 +59,7 @@ export async function POST(request: Request) {
                    <p>${message}</p>`,
         });
     } catch (emailError) {
-        console.error('Email Error:', emailError);
+        console.error('Nodemailer Error: Failed to send email.', emailError);
         // We don't return an error to the user if only email fails,
         // as the message is already saved.
     }
